@@ -1,4 +1,4 @@
-import 'package:lab1_dart/lab1_dart.dart' as lab1_dart;
+// import 'package:lab1_dart/lab1_dart.dart' as lab1_dart;
 
 // void main() {
 //   // 2.1. Переменные и базовые типы
@@ -173,3 +173,77 @@ import 'package:lab1_dart/lab1_dart.dart' as lab1_dart;
 
 
 
+// 1. Вычисляет среднее значение списка оценок
+double average(List<int> grades) {
+  if (grades.isEmpty) return 0;
+  int sum = 0;
+  for (var grade in grades) {
+    sum += grade;
+  }
+  return sum / grades.length;
+}
+
+// 2. Возвращает максимальную оценку
+int maxGrade(List<int> grades) {
+  int max = grades[0];
+  for (var grade in grades) {
+    if (grade > max) max = grade;
+  }
+  return max;
+}
+
+// 3. Возвращает минимальную оценку
+int minGrade(List<int> grades) {
+  int min = grades[0];
+  for (var grade in grades) {
+    if (grade < min) min = grade;
+  }
+  return min;
+}
+
+// 4. Возвращает текстовую оценку по среднему баллу
+String letterGrade(double avg) {
+  if (avg >= 4.5) return 'Отлично';
+  if (avg >= 3.5) return 'Хорошо';
+  if (avg >= 2.5) return 'Удовлетворительно';
+  return 'Неудовлетворительно';
+}
+
+// 5. Выводит статистику для одного студента
+void printStats({required String name, required List<int> grades}) {
+  double avg = average(grades);
+  print(' $name');
+  print('Оценки: $grades');
+  print('Среднее: ${avg.toStringAsFixed(2)}');
+  print('Макс: ${maxGrade(grades)}, Мин: ${minGrade(grades)}');
+  print('Итог: ${letterGrade(avg)}');
+  print('');
+}
+
+void main() {
+  // 1. Данные студентов
+  Map<String, List<int>> students = {
+    'Артём Иванов': [5, 4, 5, 3, 4, 5],
+    'Мария Петрова': [4, 4, 5, 5, 4, 5],
+    'Иван Сидоров': [3, 3, 4, 2, 3, 4],
+  };
+
+  print('Анализатор оценок');
+
+  // 2. Выводим статистику по каждому студенту
+  students.forEach((name, grades) {
+    printStats(name: name, grades: grades);
+  });
+
+  // 3. Общая статистика
+  print('Общая статистика');
+  int totalStudents = students.length;
+  print('Всего студентов: $totalStudents');
+
+  // 4. Считаем количество отличников (среднее >= 4.5)
+  int excellentCount = 0;
+  students.forEach((name, grades) {
+    if (average(grades) >= 4.5) excellentCount++;
+  });
+  print('Отличников: $excellentCount из $totalStudents');
+}
